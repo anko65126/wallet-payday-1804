@@ -11,8 +11,8 @@ def compose():
     spent = ", ".join(f"{name} (${amount})" for name, amount in LEDGER)
     line = (
         f"Yesterday I held a whole paycheck; after {spent}, "
-        "I hold one loyalty card, three receipts, and a man calling "
-        "$89 shoes an investment."
+        "I hold one loyalty card, three receipts, and a man insisting "
+        "the $89 shoes were an investment."
     )
     return line
 
