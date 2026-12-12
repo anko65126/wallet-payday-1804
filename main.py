@@ -12,7 +12,7 @@ def compose():
     line = (
         f"Yesterday I held a whole paycheck; after {spent}, "
         "I hold one loyalty card, three receipts, and a man insisting "
-        "the $89 shoes were an investment."
+        "the $89 shoes were, technically, an investment."
     )
     return line
 
