@@ -1,27 +1,21 @@
-"""Wallet one-liner entry: writes a single honest line to /output/entry.txt."""
+"""Entry program: the wallet speaks, one line, to /output/entry.txt."""
 import os
+from pathlib import Path
 
-LEDGER = [
-    ("rent", 612),
-    ("the card bill", 188),
-    ("$89 sale shoes", 89),
-]
+BILLS = {"rent": 612, "card bill": 188, "sale shoes": 89}
 
-def compose():
-    spent = ", ".join(f"{name} (${amount})" for name, amount in LEDGER)
-    line = (
-        f"Yesterday I held a whole paycheck; after {spent}, "
-        "I hold one loyalty card, three receipts, and a man insisting "
-        "the $89 shoes were, technically, an investment."
+def wallet_line():
+    items = ", ".join(f"{name} ${amount}" for name, amount in BILLS.items())
+    return (
+        f"Payday me had plans; after {items}, I am a loyalty card, "
+        "three receipts, and a man insisting $89 shoes were an investment."
     )
-    return line
 
 def main():
-    text = compose()
-    assert 1 <= len(text) <= 200, len(text)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(text)
+    line = wallet_line()
+    assert 1 <= len(line) <= 200
+    Path("/output").mkdir(parents=True, exist_ok=True)
+    Path("/output/entry.txt").write_text(line, encoding="utf-8")
 
 if __name__ == "__main__":
     main()
